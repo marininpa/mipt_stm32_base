@@ -56,7 +56,7 @@ SPI_HandleTypeDef hspi2;
  - NSS MASTE - PA4
  - NSS SLAVE - PB12
   */
-#define PACKET_SIZE 8
+#define PACKET_SIZE 1
 volatile uint8_t spi_recive_event = 0;
 uint8_t rx_data = 0;
 uint8_t tx_data = 128;
@@ -250,7 +250,6 @@ static void MX_SPI2_Init(void)
   */
 static void MX_GPIO_Init(void)
 {
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
   /* USER CODE BEGIN MX_GPIO_Init_1 */
 
   /* USER CODE END MX_GPIO_Init_1 */
@@ -260,16 +259,6 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(SS_GPIO_Port, SS_Pin, GPIO_PIN_SET);
-
-  /*Configure GPIO pin : SS_Pin */
-  GPIO_InitStruct.Pin = SS_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(SS_GPIO_Port, &GPIO_InitStruct);
-
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
   /* USER CODE END MX_GPIO_Init_2 */
@@ -277,7 +266,7 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 /* обработка прерывания, установка флага */
-void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
+void HAL_SPI_RxCpltCallback(SPI_HandleTypeDef *hspi)
 {
 	if (hspi->Instance == SPI2)
 	    {

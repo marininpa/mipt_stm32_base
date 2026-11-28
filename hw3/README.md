@@ -1,0 +1,10 @@
+## Структура проекта
+- Исходники как есть [**src**](/src/hw3/)
+- Архив исходников [**src.zip**](./src.zip)
+- Отчёт в формате md [**report.md**](./report.md)
+- Отчёт в формате pdf [**report.pdf**](./report.pdf)
+- Фото собранной платы [**image_board.jpg**](./images/image_board.jpg)
+- Фото схемы в KiCad [**image_connect.png**](./images/image_connect.png)
+- Снимок отладчика, включено прерывание SPI, ожидание приёма данных [**image_start.png**](./images/image_start.png)
+- Снимок отладчика, данные приняты по spi, сработало прерывание, флаг прерывания установлен [**image_spi_receive.png**](./images/image_spi_receive.png)
+- Снимок отладчика, копирование данных из буфера приёма в переменную Data [**image_write_to_data.png**](./images/image_write_to_data.png)

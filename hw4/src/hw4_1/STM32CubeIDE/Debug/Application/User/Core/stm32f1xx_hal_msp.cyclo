@@ -1,3 +1,0 @@
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_1/Core/Src/stm32f1xx_hal_msp.c:62:6:HAL_MspInit	1
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_1/Core/Src/stm32f1xx_hal_msp.c:89:6:HAL_UART_MspInit	2
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_1/Core/Src/stm32f1xx_hal_msp.c:132:6:HAL_UART_MspDeInit	2

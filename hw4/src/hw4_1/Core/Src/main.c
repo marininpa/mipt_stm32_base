@@ -120,25 +120,26 @@ int main(void)
 		  {
 			sw1_last_tick = HAL_GetTick();
 			// начинаем обмен через UART
-			HAL_UART_Receive_IT(&huart2, &rx_data, PACKAGE_SIZE);
+			HAL_UART_Receive_IT(&huart2, (uint8_t *)&rx_data, PACKAGE_SIZE);
 			HAL_UART_Transmit_IT(&huart2, &TX_DATA, PACKAGE_SIZE);
 		  }
 
 	  }
-	  // выполняем если была активна передача
-	  if (tx_time != 0)
+	  // получили корректные данные обратно?
+	  if (rx_ok)
 	  {
-		  // если прошло > 2 сек с момента передачи активируем LED1 - авария
-		  if (HAL_GetTick() - tx_time > 2000)
-		  {
-			  tx_time = 0;
-			  HAL_GPIO_TogglePin(GPIOB, LED1_Pin);
-		  }
-		  if (rx_ok)
-		  {
-			  rx_ok = 0;
-			  HAL_GPIO_TogglePin(GPIOB, LED2_Pin);
-		  }
+	    rx_ok = 0;
+	    tx_time = 0;
+	    HAL_GPIO_TogglePin(GPIOB, LED2_Pin);
+	  }
+
+	  // проверка была ли обратная связь
+	  uint32_t started = tx_time;
+	  if (started != 0 && (HAL_GetTick() - started > 2000))
+	  {
+	   // если прошло > 2 сек с момента передачи активируем LED1 - авария
+	    tx_time = 0;
+		HAL_GPIO_TogglePin(GPIOB, LED1_Pin);
 	  }
 
 

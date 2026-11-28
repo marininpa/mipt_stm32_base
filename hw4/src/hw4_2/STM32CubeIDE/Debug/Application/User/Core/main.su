@@ -1,6 +1,0 @@
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_2/Core/Src/main.c:75:5:main	8	static
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_2/Core/Src/main.c:134:6:SystemClock_Config	72	static
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_2/Core/Src/main.c:171:13:MX_USART2_UART_Init	8	static
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_2/Core/Src/main.c:204:13:MX_GPIO_Init	40	static
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_2/Core/Src/main.c:233:6:HAL_UART_RxCpltCallback	16	static
-/home/pavel/projects/mipt/home-work/mipt_stm32_base/hw4/src/hw4_2/Core/Src/main.c:250:6:Error_Handler	4	static,ignoring_inline_asm

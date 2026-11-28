@@ -47,11 +47,11 @@ UART_HandleTypeDef huart2;
 volatile uint8_t sw1_event = 0;
 uint32_t sw1_last_tick = 0;
 // буфер приёма через UART
-uint8_t rx_data = 0;
+volatile uint8_t rx_data = 0;
 // буфер для хранения времени между передачей и приёмом
-uint32_t tx_time = 0;
+volatile uint32_t tx_time = 0;
 // флаг успешного приёма
-uint8_t rx_ok = 0;
+volatile uint8_t rx_ok = 0;
 // константа для передачи через UART
 static const uint8_t TX_DATA = 0x2A;
 // константа для проверки входящих данных
@@ -202,7 +202,7 @@ static void MX_USART2_UART_Init(void)
   /* USER CODE END USART2_Init 1 */
   huart2.Instance = USART2;
   huart2.Init.BaudRate = 9600;
-  huart2.Init.WordLength = UART_WORDLENGTH_9B;
+  huart2.Init.WordLength = UART_WORDLENGTH_8B;
   huart2.Init.StopBits = UART_STOPBITS_1;
   huart2.Init.Parity = UART_PARITY_NONE;
   huart2.Init.Mode = UART_MODE_TX_RX;
@@ -278,6 +278,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 		    // проверка полученного значения
 	        if (rx_data == TX_CHECK_DATA)
 	        {
+	        tx_time = 0;
 	        rx_data = 0;
 	        rx_ok = 1;
 	        }
@@ -288,8 +289,11 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 // сохраняем время оконччания передачи
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 {
+	if (huart == &huart2)
+	{
 	// запомнили время отправления
 	tx_time = HAL_GetTick();
+	}
 }
 
 /* USER CODE END 4 */

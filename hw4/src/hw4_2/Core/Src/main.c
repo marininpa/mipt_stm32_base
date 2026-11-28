@@ -44,9 +44,9 @@ UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 // буфер приёма через UART
-uint8_t rx_data = 0;
+volatile uint8_t rx_data = 0;
 // флаг успешного приёма
-uint8_t rx_ok = 0;
+volatile uint8_t rx_ok = 0;
 // константа для передачи через UART
 static const uint8_t TX_DATA = 0xAA;
 // константа для проверки входящих данных
@@ -112,7 +112,7 @@ int main(void)
 	    {
 	  	  rx_ok = 0;
 	  	  // меняем состояние светодиода
-	  	  HAL_GPIO_TogglePin(GPIOB, LED1_Pin);
+	  	  HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
 	  	  // активируем опять приём через UART
 	  	  HAL_UART_Receive_IT(&huart2, &rx_data, PACKAGE_SIZE);
 	  	  // отправляем подтверждение обратно
@@ -180,7 +180,7 @@ static void MX_USART2_UART_Init(void)
   /* USER CODE END USART2_Init 1 */
   huart2.Instance = USART2;
   huart2.Init.BaudRate = 9600;
-  huart2.Init.WordLength = UART_WORDLENGTH_9B;
+  huart2.Init.WordLength = UART_WORDLENGTH_8B;
   huart2.Init.StopBits = UART_STOPBITS_1;
   huart2.Init.Parity = UART_PARITY_NONE;
   huart2.Init.Mode = UART_MODE_TX_RX;

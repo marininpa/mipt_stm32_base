@@ -123,7 +123,7 @@ int main(void)
 	  if (spi_recive_event)
 	  {
 		  /* зажигаем светодиод, как визуальное подтверждение*/
-		  HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, SET);
+		  HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
 		  spi_recive_event = 0;
 		  data = rx_data;
 	  }

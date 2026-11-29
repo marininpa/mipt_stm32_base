@@ -100,7 +100,7 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   // начинаем обмен через UART
-  HAL_UART_Receive_IT(&huart2, &rx_data, PACKAGE_SIZE);
+  HAL_UART_Receive_IT(&huart2, (uint8_t *)&rx_data, PACKAGE_SIZE);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -114,7 +114,7 @@ int main(void)
 	  	  // меняем состояние светодиода
 	  	  HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
 	  	  // активируем опять приём через UART
-	  	  HAL_UART_Receive_IT(&huart2, &rx_data, PACKAGE_SIZE);
+	  	  HAL_UART_Receive_IT(&huart2, (uint8_t *)&rx_data, PACKAGE_SIZE);
 	  	  // отправляем подтверждение обратно
 	  	  HAL_UART_Transmit_IT(&huart2, &TX_DATA, PACKAGE_SIZE);
 	  	}

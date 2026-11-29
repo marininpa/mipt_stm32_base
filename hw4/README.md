@@ -1,7 +1,13 @@
 ## Структура проекта
-
-
-
+- Исходники как есть [**src**](/src/)
+  - передающий узел, BOARD1 [**hw4_1**](/src/hw4_1/)
+  - принимающий узел, BOARD2 [**hw4_2**](/src/hw4_2/)
+- Архив исходников [**src.zip**](./src.zip)
+- Отчёт в формате md [**report.md**](./report.md)
+- Отчёт в формате pdf [**report.pdf**](./report.pdf)
+- Фото собранной платы [**board.jpg**](./images/board.jpg)
+- Схема соединения в KiCad [**scheme.png**](./images/scheme.png)
+- Распиновка Blue Pill [**STM32F103C8T6-Blue-Pill-Pin-Layout.gif**](./images/STM32F103C8T6-Blue-Pill-Pin-Layout.gif)
 
 ## Состав аппаратной части
 ### Передающий узел, BOARD1:
